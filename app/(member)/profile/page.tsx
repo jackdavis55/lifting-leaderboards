@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { logout } from "@/app/auth/actions";
 import { ProfileForm } from "@/components/profile-form";
 import { memberProfile } from "@/lib/member/data";
 import { formatDate } from "@/lib/member/fields";
@@ -18,10 +17,7 @@ export default async function Profile({ searchParams }: { searchParams: Promise<
       {status === "logout-error" && <p role="status">Log out failed. Please try again.</p>}
       {profile ? <ProfileForm action={saveProfile.bind(null, false)} profile={profile} />
         : <p><Link href="/onboarding">Complete your member profile</Link> to record lifts.</p>}
-      <div className="mt-6 flex flex-wrap items-center gap-4">
-        <form action={logout}><button className="button button-secondary" type="submit">Log out</button></form>
-        {admin.data === true && <Link href="/admin">Administration</Link>}
-      </div>
+      {admin.data === true && <p className="mt-6"><Link href="/admin">Administration</Link></p>}
     </section>
     <section className="panel" id="privacy">
       <h2>Your data</h2>

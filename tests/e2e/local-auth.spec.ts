@@ -64,6 +64,8 @@ test("local member, moderation, export and account deletion workflows", async ({
   const password = "Phase-one-test-password!";
   const newPassword = "Phase-one-updated-password!";
   const confirmation = await register(page, email, password);
+  const header = page.getByRole("banner");
+  await expect(header.getByRole("button", { name: "Log out" })).toBeVisible();
   await expectAccessible(page);
   await page.getByLabel("Display name").fill(alias);
   await page.getByLabel("Sex category").selectOption("female");
@@ -153,8 +155,11 @@ test("local member, moderation, export and account deletion workflows", async ({
   await page.goto("/dashboard");
   await expect(page.getByText("0 of 6 competition lifts completed", { exact: false })).toBeVisible();
 
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Log out" }).click();
+  await page.goto("/dashboard");
+  await header.getByRole("button", { name: "Log out" }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(header.getByRole("link", { name: "Log in" })).toBeVisible();
+  await page.goto("/dashboard");
   await expect(page).toHaveURL(/\/login$/);
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(password);
@@ -163,8 +168,8 @@ test("local member, moderation, export and account deletion workflows", async ({
   await page.goto("/admin");
   await expect(page.getByRole("heading", { name: "404" })).toBeVisible();
 
-  await page.goto("/profile");
-  await page.getByRole("button", { name: "Log out" }).click();
+  await page.goto("/leaderboards");
+  await header.getByRole("button", { name: "Log out" }).click();
   await page.goto("/forgot-password");
   await page.getByLabel("Email address").fill(email);
   await page.getByRole("button", { name: "Send reset link" }).click();

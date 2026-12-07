@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { logout } from "@/app/auth/actions";
 import { Navigation } from "@/components/navigation";
+import { getMember } from "@/lib/supabase/server";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,14 +10,19 @@ export const metadata: Metadata = {
   description: "The Active Life Centre Coxhoe strength leaderboard for six gym lifts.",
 };
 
-export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const member = await getMember();
   return <html lang="en-GB"><body className="flex min-h-dvh flex-col">
     <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:z-20 focus:bg-white focus:p-3">Skip to content</a>
     <header className="bg-[var(--ink)] text-white">
       <div className="mx-auto flex min-h-20 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="font-bold leading-tight">Active Life Centre <span className="block text-[var(--accent)]">Coxhoe</span></Link>
         <Navigation />
-        <Link href="/login" className="flex min-h-11 items-center text-sm font-semibold hover:underline">Log in</Link>
+        {member
+          ? <form action={logout} className="shrink-0">
+            <button type="submit" className="min-h-11 cursor-pointer text-sm font-semibold hover:underline">Log out</button>
+          </form>
+          : <Link href="/login" className="flex min-h-11 shrink-0 items-center text-sm font-semibold hover:underline">Log in</Link>}
       </div>
     </header>
     <main id="content" tabIndex={-1} className="mx-auto w-full max-w-6xl grow px-4 py-8 md:py-12">{children}</main>
