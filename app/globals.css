@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #202323;
+  --paper: #fff;
+  --muted: #525b55;
+  --accent: #d2f66c;
+  --canvas: #f3f5ef;
+  --line: #cfd5ca;
+  --focus: #526900;
+  --font-ui: system-ui, sans-serif;
+}
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-ui); }
+a { text-underline-offset: .22em; }
+main a:not(.button) { text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+h1 { font-size: clamp(2rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; margin-bottom: 1rem; }
+h2 { font-size: 1.5rem; font-weight: 750; margin-bottom: .75rem; }
+.panel { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.2rem, 5vw, 2.5rem); }
+.panel > p { margin-bottom: 1rem; }
+.hero { background: var(--ink); color: var(--paper); }
+.hero :focus-visible, header :focus-visible, footer :focus-visible { outline-color: var(--accent); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: .5rem; background: var(--accent); color: var(--ink); padding: .65rem 1rem; font-weight: 700; cursor: pointer; }
+label { display: grid; gap: .35rem; font-weight: 650; }
+input { min-height: 44px; border-radius: .4rem; background: var(--paper); border: 1px solid var(--muted); padding: .5rem .65rem; font-weight: 400; }
+
+select, textarea { min-height: 44px; width: 100%; border-radius: .4rem; background: var(--paper); border: 1px solid var(--muted); padding: .5rem .65rem; font-weight: 400; }
+input:not([type="checkbox"]):not([type="radio"]) { width: 100%; }
+input:is([type="checkbox"], [type="radio"]) { width: 1.15rem; height: 1.15rem; min-height: initial; accent-color: var(--focus); }
+.choice { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 500; }
+.button:disabled { opacity: .65; cursor: wait; }
+.button-secondary { background: var(--paper); border: 1px solid var(--muted); }
+.form-error { color: #8b1b10; font-weight: 650; }
