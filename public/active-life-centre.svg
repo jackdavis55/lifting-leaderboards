@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="174" viewBox="16 10 320 174">
+  <defs>
+    <linearGradient id="purple-ribbon" x2="1" y2="1">
+      <stop stop-color="#75217f"/>
+      <stop offset="1" stop-color="#a755a4"/>
+    </linearGradient>
+    <linearGradient id="gold-ribbon" x2="0" y2="1">
+      <stop stop-color="#86318c"/>
+      <stop offset=".32" stop-color="#ffbf39"/>
+      <stop offset="1" stop-color="#f4a521"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#purple-ribbon)" d="M19 29l10-2c-2 22 22 32 60 33C54 66 18 56 19 29Z"/>
+  <ellipse cx="82" cy="46" rx="6.5" ry="8.5" transform="rotate(-18 82 46)" fill="#ad67a8"/>
+  <path fill="url(#purple-ribbon)" d="M119 65c5 13-21 20-42 34-23 15-17 38 45 41-24 5-60-1-66-18-9-27 43-32 63-57Z"/>
+  <path fill="url(#gold-ribbon)" d="M94 10c-16 27 27 51 24 63 13-13-6-27-15-38-7-8-11-16-9-25Z"/>
+  <path fill="#f4a521" d="M75 59c38-3 41 21 16 36-32 19-20 49 26 80l-3 9c-44-30-56-67-31-85 24-18 23-37-8-40Z"/>
+  <g font-family="Arial, sans-serif">
+    <text x="127" y="97" font-size="47" font-weight="700" textLength="133" lengthAdjust="spacingAndGlyphs" fill="#892284">active</text>
+    <text x="263" y="97" font-size="47" font-weight="700" textLength="70" lengthAdjust="spacingAndGlyphs" fill="#ed9620">life</text>
+    <text x="124" y="131" font-size="36" textLength="113" lengthAdjust="spacingAndGlyphs" fill="#b6630a">Centre</text>
+    <text x="127" y="164" font-size="28" font-weight="700" fill="#b6630a">@</text>
+    <text x="157" y="164" font-size="28" textLength="89" lengthAdjust="spacingAndGlyphs" fill="#892284">Coxhoe</text>
+  </g>
+</svg>

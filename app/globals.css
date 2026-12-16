@@ -1,13 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #202323;
+  --ink: #321b35;
   --paper: #fff;
-  --muted: #525b55;
-  --accent: #d2f66c;
-  --canvas: #f3f5ef;
-  --line: #cfd5ca;
-  --focus: #526900;
+  --muted: #68536b;
+  --brand: #892284;
+  --brand-deep: #552052;
+  --accent: #f4a521;
+  --canvas: #faf5fa;
+  --line: #e1d1e0;
+  --focus: var(--brand);
   --font-ui: system-ui, sans-serif;
 }
 body { background: var(--canvas); color: var(--ink); font-family: var(--font-ui); }
@@ -18,8 +20,8 @@ h1 { font-size: clamp(2rem, 7vw, 4rem); font-weight: 800; letter-spacing: -.045e
 h2 { font-size: 1.5rem; font-weight: 750; margin-bottom: .75rem; }
 .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1.2rem, 5vw, 2.5rem); }
 .panel > p { margin-bottom: 1rem; }
-.hero { background: var(--ink); color: var(--paper); }
-.hero :focus-visible, header :focus-visible, footer :focus-visible { outline-color: var(--accent); }
+.hero { background: var(--brand-deep); color: var(--paper); }
+.hero :focus-visible, footer :focus-visible { outline-color: var(--accent); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: .5rem; background: var(--accent); color: var(--ink); padding: .65rem 1rem; font-weight: 700; cursor: pointer; }
 label { display: grid; gap: .35rem; font-weight: 650; }
 input { min-height: 44px; border-radius: .4rem; background: var(--paper); border: 1px solid var(--muted); padding: .5rem .65rem; font-weight: 400; }
